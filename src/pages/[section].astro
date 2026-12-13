@@ -1,0 +1,30 @@
+---
+import Site from '../layouts/Site.astro';
+import landing from '../content/landing.json';
+import { folders, sitePath } from '../content/portfolio';
+
+export function getStaticPaths() {
+  return folders
+    .filter(({ slug }) => slug !== 'leadership')
+    .map(({ slug, section }) => ({
+      params: { section: slug },
+      props: { section },
+    }));
+}
+
+const { section } = Astro.props;
+---
+
+<Site title={`${section.title} | ${landing.siteTitle}`} description={section.summary}>
+  <main class="section-page">
+    <a class="explore" href={sitePath('#portfolio')}><span aria-hidden="true">←</span> {landing.backLabel}</a>
+    <h1>{section.title}</h1>
+    {section.summary && <p>{section.summary}</p>}
+    {section.entries.map((entry) => (
+      <article>
+        <h2>{entry.title}</h2>
+        <p>{entry.description}</p>
+      </article>
+    ))}
+  </main>
+</Site>

@@ -1,0 +1,62 @@
+---
+import Site from '../layouts/Site.astro';
+import landing from '../content/landing.json';
+import content from '../content/leadership.json';
+import { sitePath, type Section } from '../content/portfolio';
+import '../styles/leadership.css';
+
+const leadership: Section & { emptyMessage: string } = content;
+const ornaments = ['pearl', 'shell', 'starfish', 'ivory-shell', 'nautilus'];
+---
+
+<Site title={`${leadership.title} | ${landing.siteTitle}`} description={leadership.summary}>
+  <main class="leadership-page" aria-labelledby="leadership-title">
+    <a class="leadership-back" href={sitePath('#portfolio')}>
+      <span aria-hidden="true">←</span> {landing.backLabel}
+    </a>
+
+    <header class="leadership-heading">
+      <img class="leadership-bow" src={sitePath('images/dotted-bow.png')} alt="" width="142" height="137" />
+      <h1 id="leadership-title">{leadership.title}</h1>
+      {leadership.summary && <p>{leadership.summary}</p>}
+    </header>
+
+    <ul class="leadership-books">
+      {leadership.entries.map((entry, index) => (
+        <li>
+          <details class="leadership-book" name="leadership-books">
+            <summary>
+              <span class="book-art">
+                <span class="book-cover">
+                  {entry.symbol && (
+                    <span class:list={['book-symbol', { 'book-symbol--tie': entry.symbol === 'tie' }]} aria-hidden="true">
+                      {entry.symbol === 'tie' ? null : entry.symbol}
+                    </span>
+                  )}
+                  <span class="book-title">{entry.title}</span>
+                  <span class="book-toggle" aria-hidden="true"></span>
+                </span>
+                <img class="book-charm" src={sitePath(index % 2 ? 'images/gold-butterfly.png' : 'images/dotted-bow.png')} alt="" width="142" height="137" />
+                <span class="book-orbit" aria-hidden="true"></span>
+                <span class="book-pearls" aria-hidden="true"></span>
+                <span class="book-glint" aria-hidden="true"></span>
+                <span class="book-glint book-glint--small" aria-hidden="true"></span>
+                <span class="book-glint book-glint--low" aria-hidden="true"></span>
+              </span>
+            </summary>
+            <p class="book-description">{entry.description.trim() || leadership.emptyMessage}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
+
+    <div class="leadership-ornaments" aria-hidden="true">
+      {ornaments.map((ornament) => (
+        <img class={`leadership-ornament ornament--${ornament}`} src={sitePath(`images/leadership-${ornament}.png`)} alt="" />
+      ))}
+      <img class="leadership-ornament ornament--blossom" src={sitePath('images/pearl-blossom.png')} alt="" />
+      <span class="leadership-pearl-dot pearl-dot--left"></span>
+      <span class="leadership-pearl-dot pearl-dot--right"></span>
+    </div>
+  </main>
+</Site>

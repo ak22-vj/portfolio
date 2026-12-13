@@ -1,0 +1,99 @@
+---
+import Site from '../layouts/Site.astro';
+import landing from '../content/landing.json';
+import { folders, sitePath } from '../content/portfolio';
+
+const { name, portrait, about, portfolio } = landing;
+---
+
+<Site title={landing.siteTitle} description={about.description} wide>
+  <main>
+    <section class="hero" aria-labelledby="student-name">
+      <img class="portrait" src={sitePath(portrait.src)} alt={portrait.alt} width="468" height="618" fetchpriority="high" />
+      <div class="intro">
+        <h1 id="student-name">{name}</h1>
+        <div class="note">
+          <span class="paperclip" aria-hidden="true"></span>
+          <h2 class="about-title">{about.title}</h2>
+          <div class="description">
+            <p class="description-full">{about.description}</p>
+            <p class="description-typed" aria-hidden="true"></p>
+          </div>
+        </div>
+        <a class="explore" href="#portfolio">{landing.exploreLabel} <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="portfolio-heading">
+        <img class="heading-bow decoration" src={sitePath('images/dotted-bow.png')} alt="" width="142" height="137" />
+        <div>
+          <h2 id="portfolio-title">{portfolio.title}</h2>
+          <p>{portfolio.description}</p>
+        </div>
+        <img class="heading-butterfly decoration" src={sitePath('images/gold-butterfly.png')} alt="" width="95" height="100" />
+      </div>
+
+      <ul class="folder-grid">
+        {folders.map(({ slug, color, section }, index) => (
+          <li class="folder-float" style={`--float-delay: ${index * -0.68}s`}>
+            <a class:list={['folder', `folder--${color}`]} href={sitePath(`${slug}/`)}>
+              <span class="folder-face">
+                <span>{section.title}</span>
+                <span class="folder-arrow" aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="portfolio-end" aria-hidden="true">
+        <img class="decoration" src={sitePath('images/pearl-blossom.png')} alt="" width="135" height="121" />
+        <img class="decoration" src={sitePath('images/blue-butterfly.png')} alt="" width="177" height="156" />
+      </div>
+    </section>
+  </main>
+</Site>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const title = hero?.querySelector<HTMLElement>('.about-title');
+  const full = hero?.querySelector<HTMLElement>('.description-full');
+  const typed = hero?.querySelector<HTMLElement>('.description-typed');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (hero && title && full && typed && !motion.matches) {
+    const characters = Array.from(full.textContent ?? '');
+    let frame = 0;
+    let fallback = 0;
+
+    function finish() {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(fallback);
+      hero?.classList.remove('hero--entering');
+      motion.removeEventListener('change', finish);
+    }
+
+    title.addEventListener('animationend', () => {
+      if (!hero.classList.contains('hero--entering')) return;
+
+      const started = performance.now();
+      const type = (now: number) => {
+        const count = Math.floor((now - started) / 16);
+
+        if (count >= characters.length) {
+          finish();
+          return;
+        }
+
+        typed.textContent = characters.slice(0, count).join('');
+        frame = window.requestAnimationFrame(type);
+      };
+      frame = window.requestAnimationFrame(type);
+    }, { once: true });
+
+    motion.addEventListener('change', finish, { once: true });
+    hero.classList.add('hero--entering');
+    fallback = window.setTimeout(finish, 1800 + characters.length * 16);
+  }
+</script>

@@ -1,0 +1,26 @@
+{
+  "siteTitle": "Akshata’s Portfolio",
+  "name": "Akshata Vijeyakumar",
+  "portrait": {
+    "src": "/images/framed-portrait.png",
+    "alt": "Akshata standing in front of a waterfall in a cream dress"
+  },
+  "about": {
+    "title": "About Me",
+    "description": "I’m a student who enjoys learning through new experiences. This portfolio brings together my school journey, creative interests, and the things I’ve learned from taking initiative and working with others."
+  },
+  "exploreLabel": "Explore My Portfolio",
+  "portfolio": {
+    "title": "Portfolio",
+    "description": "Select a folder to explore.",
+    "folders": [
+      { "slug": "leadership", "color": "blue" },
+      { "slug": "awards-and-certifications", "color": "green" },
+      { "slug": "school-experiences", "color": "lavender" },
+      { "slug": "aesthetics", "color": "pink" },
+      { "slug": "girls-brigade", "color": "yellow" },
+      { "slug": "student-initiative-learning", "color": "peach" }
+    ]
+  },
+  "backLabel": "Back to Portfolio"
+}

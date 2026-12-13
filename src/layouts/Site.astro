@@ -1,0 +1,31 @@
+---
+import landing from '../content/landing.json';
+import { sitePath } from '../content/portfolio';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+
+const { title, description, wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <div class:list={['site-shell', { 'site-shell--wide': wide }]}>
+      <header class="site-header">
+        <a href={sitePath('')}>{landing.siteTitle}</a>
+      </header>
+      <slot />
+    </div>
+  </body>
+</html>
